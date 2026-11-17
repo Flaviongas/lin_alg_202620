@@ -1,0 +1,231 @@
+---
+title: "Diagonalización de matrices"
+author: "Flavio Jara L."
+format:
+  revealjs:
+      transition: zoom
+      html-math-method: katex
+include-in-header:
+  - text: |
+      <style>
+      p,ul {
+        font-size: 0.70em;
+      }
+      </style>
+---
+
+## Objetivos de la clase
+Al finalizar, el estudiante será capaz de:
+
+- Decidir si una matriz es diagonalizable sobre $R$.
+- Calcular las multiplicidades algebraica y geométrica.
+- Construir matrices $P$ y $D$ con $A=PDP^{-1}$.
+- Diagonalizar ortogonalmente una matriz simétrica.
+- Usar la diagonalización para calcular potencias de matrices.
+
+## Autovectores: recordatorio
+Sea $A\in M_n(R)$. Un vector no nulo $v$ es un **autovector** de $A$ si existe $\lambda\in R$ tal que
+$$Av=\lambda v.$$
+El escalar $\lambda$ es el **autovalor** asociado a $v$.
+
+## Cómo encontrarlos
+1. Calcular $p_A(\lambda)=\det(\lambda I-A)$.
+2. Resolver $p_A(\lambda)=0$: sus raíces son los autovalores.
+3. Para cada autovalor $\lambda$, resolver el sistema homogéneo
+$$(A-\lambda I)v=0.$$
+Las soluciones no nulas son los autovectores, y una base de ese espacio es una base de $E_\lambda$.
+
+## Ejercicio 1
+Considere
+$$A=\begin{pmatrix}3&2\\1&2\end{pmatrix}.$$
+Realice cada uno de los siguientes pasos:
+
+- Calcule $p_A(\lambda)$ y los autovalores.
+- Encuentre una base de cada espacio propio.
+- Verifique que $Av=\lambda v$ para cada autovector.
+
+## 
+#### Polinomio característico
+$$p_A(\lambda)=\begin{vmatrix}\lambda-3&-2\\-1&\lambda-2\end{vmatrix}=(\lambda-3)(\lambda-2)-2=\lambda^2-5\lambda+4=(\lambda-4)(\lambda-1).$$
+Por lo tanto, $\lambda_1=4$ y $\lambda_2=1$.
+
+## Espacios propios
+Para $\lambda=4$:
+$$A-4I=\begin{pmatrix}-1&2\\1&-2\end{pmatrix} \implies x=2y,$$
+una base de $E_4$ es $\{(2,1)\}$.
+
+Para $\lambda=1$:
+$$A-I=\begin{pmatrix}2&2\\1&1\end{pmatrix} \implies x=-y,$$
+una base de $E_1$ es $\{(-1,1)\}$.
+
+#### Verificación
+$$A\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}8\\4\end{pmatrix}=4\begin{pmatrix}2\\1\end{pmatrix}, \qquad A\begin{pmatrix}-1\\1\end{pmatrix}=\begin{pmatrix}-1\\1\end{pmatrix}=1\begin{pmatrix}-1\\1\end{pmatrix}.$$
+
+## Diagonalización: definición
+Una matriz $A\in M_n(R)$ es **diagonalizable sobre $R$** si existen una matriz invertible $P$ y una matriz diagonal $D$ tales que
+$$A=PDP^{-1}.$$
+
+#### Interpretación
+Las columnas de $P$ son $n$ autovectores linealmente independientes de $A$, y las entradas de la diagonal de $D$ son los autovalores correspondientes, en el mismo orden:
+$$P=\begin{pmatrix}|&&|\\ v_1&\cdots&v_n\\ |&&|\end{pmatrix}, \qquad D=\operatorname{diag}(\lambda_1,\dots,\lambda_n).$$
+
+No toda matriz es diagonalizable.
+
+## Multiplicidad algebraica (MA)
+La **multiplicidad algebraica** de un autovalor $\lambda_0$ es el número de veces que el factor $(\lambda-\lambda_0)$ aparece en el polinomio característico $p_A(\lambda)$.
+
+Dicho de otra forma: es la multiplicidad de $\lambda_0$ como raíz de $p_A$.
+
+#### Ejemplo
+Si
+$$p_A(\lambda)=(\lambda-2)^2(\lambda-5),$$
+entonces
+$$MA(2)=2, \qquad MA(5)=1.$$
+La suma de las multiplicidades algebraicas es el grado del polinomio, es decir, $n$.
+
+## Multiplicidad geométrica (MG)
+La **multiplicidad geométrica** de $\lambda_0$ es la dimensión de su espacio propio:
+$$MG(\lambda_0)=\dim E_{\lambda_0}=\dim\ker(A-\lambda_0 I).$$
+Es el número máximo de autovectores linealmente independientes asociados a $\lambda_0$.
+
+#### Cómo se calcula
+Si $A-\lambda_0 I$ tiene rango $r$, entonces
+$$MG(\lambda_0)=n-r.$$
+
+#### Relación con MA
+Siempre se cumple
+$$1\le MG(\lambda)\le MA(\lambda).$$
+Puede ocurrir $MG<MA$; en ese caso faltan autovectores linealmente independientes.
+
+## Criterio de diagonalización
+$$A \text{ es diagonalizable} \iff \sum_{\lambda}MG(\lambda)=n.$$
+Es decir, $A$ es diagonalizable si y solo si tiene $n$ autovectores linealmente independientes.
+
+- Si todos los autovalores son reales y distintos, entonces $MA=MG=1$ para cada uno y $A$ es diagonalizable.
+- Si hay autovalores repetidos, hay que comparar $MA$ y $MG$: puede ocurrir $MG<MA$ y la matriz no es diagonalizable.
+
+## Matrices simétricas
+Si $A$ es real y simétrica, $A=A^T$, entonces es **ortogonalmente diagonalizable**:
+$$A=Q\Lambda Q^T, \qquad Q^TQ=I,$$
+donde $Q$ es ortogonal (sus columnas son autovectores ortonormales) y $\Lambda$ es diagonal real.
+
+#### Propiedades
+- Esto vale incluso si hay autovalores repetidos.
+- Autovectores asociados a autovalores distintos son ortogonales.
+- Si un autovalor se repite, se elige una base de su espacio propio y se ortonormaliza con Gram–Schmidt.
+
+## Procedimiento para diagonalizar
+- Calcular $p_A(\lambda)=\det(\lambda I-A)$ y sus raíces; anotar $MA$.
+- Para cada autovalor $\lambda$, resolver $(A-\lambda I)x=0$; hallar una base de $E_\lambda$ y su dimensión $MG$.
+- Comparar $\sum MG$ con $n$. Si es igual, elegir $n$ autovectores independientes.
+- Formar $P$ con esos autovectores como columnas y $D$ con los autovalores en el mismo orden.
+- Verificar $AP=PD$ (equivalente a $A=PDP^{-1}$).
+
+#### Nota sobre el polinomio
+Usamos $p_A(\lambda)=\det(\lambda I-A)$. Con $\det(A-\lambda I)$ el polinomio puede cambiar de signo, pero las raíces son las mismas.
+
+## Ejemplo 1
+Considere
+$$A=\begin{pmatrix}5&2\\1&4\end{pmatrix}.$$
+Realice cada uno de los siguientes pasos:
+
+- Calcule $p_A(\lambda)$ y los autovalores con sus $MA$.
+- Encuentre una base de cada espacio propio y determine $MG$.
+- Construya $P$ y $D$ tales que $A=PDP^{-1}$.
+- Verifique la igualdad.
+
+## Ejemplo 1: solución
+#### Polinomio característico
+$$p_A(\lambda)=\begin{vmatrix}\lambda-5&-2\\-1&\lambda-4\end{vmatrix}=(\lambda-5)(\lambda-4)-2=\lambda^2-9\lambda+18.$$
+Factorizando,
+$$p_A(\lambda)=(\lambda-6)(\lambda-3),$$
+por lo tanto $\lambda_1=6$ y $\lambda_2=3$, ambos con $MA=1$.
+
+## Ejemplo 1: espacios propios y matrices
+#### Espacios propios
+Para $\lambda=6$:
+$$A-6I=\begin{pmatrix}-1&2\\1&-2\end{pmatrix} \implies x=2y,$$
+una base de $E_6$ es $\{(2,1)\}$ y $MG(6)=1$.
+
+Para $\lambda=3$:
+$$A-3I=\begin{pmatrix}2&2\\1&1\end{pmatrix} \implies x=-y,$$
+una base de $E_3$ es $\{(-1,1)\}$ y $MG(3)=1$.
+
+## Matrices P y D
+Para formar $P$, colocamos un autovector en cada columna. En $D$ escribimos los autovalores correspondientes en el mismo orden: la columna $i$ de $P$ va con la entrada $d_{ii}$ de $D$. Como los autovectores son linealmente independientes, $P$ es invertible.
+
+$$P=\begin{pmatrix}2&-1\\1&1\end{pmatrix}, \qquad D=\begin{pmatrix}6&0\\0&3\end{pmatrix}, \qquad \det(P)=3\neq0.$$
+
+## ¿Qué significa $AP=PD$?
+La igualdad significa que $A$ transforma cada columna de $P$ (un autovector) multiplicándola por el autovalor correspondiente de $D$. Es la versión por columnas de $A=PDP^{-1}$ y no requiere calcular $P^{-1}$.
+
+Verificación:
+$$AP=\begin{pmatrix}5&2\\1&4\end{pmatrix}\begin{pmatrix}2&-1\\1&1\end{pmatrix}=\begin{pmatrix}12&-3\\6&3\end{pmatrix}=PD.$$
+
+## Ejercicio 2
+Considere las matrices
+$$B=\begin{pmatrix}3&1\\0&3\end{pmatrix}, \qquad C=\begin{pmatrix}3&0\\0&3\end{pmatrix}.$$
+Analice cada una por separado:
+
+- Calcule $p_A(\lambda)$ y $MA(3)$.
+- Encuentre una base de $E_3$ y determine $MG(3)$.
+- Decida cuál es diagonalizable y justifique.
+
+## Ejercicio 2: solución
+#### Polinomio característico
+Para ambas matrices,
+$$p_B(\lambda)=p_C(\lambda)=(\lambda-3)^2,$$
+así que $\lambda=3$ tiene $MA(3)=2$ en los dos casos.
+
+#### Matriz B
+$$B-3I=\begin{pmatrix}0&1\\0&0\end{pmatrix} \implies y=0.$$
+Una base de $E_3$ es $\{(1,0)\}$, por lo tanto $MG(3)=1<MA(3)$. **B no es diagonalizable.**
+
+## Ejercicio 2: matriz C y conclusión
+#### Matriz C
+$$C-3I=\begin{pmatrix}0&0\\0&0\end{pmatrix} \implies E_3=R^2.$$
+Una base de $E_3$ es $\{(1,0),(0,1)\}$, por lo tanto $MG(3)=2=MA(3)$. **C es diagonalizable**: $P=I$ y $D=C$.
+
+#### Conclusión
+El mismo polinomio característico no garantiza la misma diagonalizabilidad; hay que comparar $MA$ y $MG$.
+
+## Ejercicio 3
+Considere
+$$A=\begin{pmatrix}2&1&0\\0&3&1\\0&0&4\end{pmatrix}.$$
+Realice cada uno de los siguientes pasos:
+
+- Reconozca si la matriz es triangular y obtenga sus autovalores.
+- Calcule $p_A(\lambda)$ y confirme las $MA$.
+- Encuentre una base de cada espacio propio.
+- Construya $P$ y $D$, y verifique $AP=PD$.
+
+## Ejercicio 3: solución
+#### Matriz triangular
+$A$ es triangular superior: todas las entradas bajo la diagonal son cero. Por lo tanto,
+$$p_A(\lambda)=(\lambda-2)(\lambda-3)(\lambda-4),$$
+y los autovalores son
+$$\lambda_1=2, \qquad \lambda_2=3, \qquad \lambda_3=4,$$
+todos con $MA=1$.
+
+## Ejercicio 3: espacios propios
+#### Espacios propios
+Para $\lambda=2$:
+$$A-2I=\begin{pmatrix}0&1&0\\0&1&1\\0&0&2\end{pmatrix} \implies y=0,\; z=0,$$
+una base de $E_2$ es $\{(1,0,0)\}$.
+
+Para $\lambda=3$:
+$$A-3I=\begin{pmatrix}-1&1&0\\0&0&1\\0&0&1\end{pmatrix} \implies x=y,\; z=0,$$
+una base de $E_3$ es $\{(1,1,0)\}$.
+
+##
+Para $\lambda=4$:
+$$A-4I=\begin{pmatrix}-2&1&0\\0&-1&1\\0&0&0\end{pmatrix} \implies y=2x,\; z=2x,$$
+una base de $E_4$ es $\{(1,2,2)\}$.
+
+## Ejercicio 3: matrices P y D
+#### Matrices P y D
+$$P=\begin{pmatrix}1&1&1\\0&1&2\\0&0&2\end{pmatrix}, \qquad D=\begin{pmatrix}2&0&0\\0&3&0\\0&0&4\end{pmatrix}.$$
+Como los tres autovalores son distintos, $A$ es diagonalizable. Verificación:
+$$AP=\begin{pmatrix}2&3&4\\0&3&8\\0&0&8\end{pmatrix}=PD.$$
+
+# Gracias por su atención
