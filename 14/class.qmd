@@ -1,0 +1,251 @@
+---
+title: "Repaso Examen"
+author: "Flavio Jara L."
+format:
+  revealjs:
+      transition: zoom
+      html-math-method: katex
+include-in-header:
+  - text: |
+      <style>
+      p,ul {
+        font-size: 0.70em;
+      }
+      </style>
+---
+
+## Objetivos de la clase
+En este taller resolveremos tres ejercicios largos, cuidando el orden y la justificación de cada paso:
+
+- Una reducción completa de Gauss–Jordan en un sistema $4\times4$.
+- La verificación de un subespacio de polinomios, con base y dimensión.
+- Una diagonalización $3\times3$ con verificación mediante $AP=PD$.
+
+## Recordatorio: Gauss–Jordan
+El método consiste en llevar la matriz aumentada a su **forma escalonada reducida** usando operaciones elementales de fila:
+
+- $F_i\leftarrow F_i+kF_j$: sumar a una fila un múltiplo de otra.
+- $F_i\leftarrow kF_i$: multiplicar una fila por $k\neq0$.
+- $F_i\leftrightarrow F_j$: intercambiar dos filas.
+
+El objetivo es dejar pivotes iguales a $1$ y ceros arriba y abajo de cada pivote. Al final, la solución se lee directamente.
+
+## Ejercicio 1
+Resuelva el sistema
+$$\begin{cases}x_1+2x_2-x_3+x_4=2\\ 2x_1+x_2+x_3-x_4=1\\ x_1-x_2+2x_3+x_4=8\\ 3x_1+x_2+x_3-2x_4=0\end{cases}$$
+mediante Gauss–Jordan. Realice cada uno de los siguientes pasos:
+
+- Escriba la matriz aumentada.
+- Aplique operaciones elementales de fila hasta la forma escalonada reducida.
+- Lea la solución y verifíquela en las ecuaciones originales.
+
+## Ejercicio 1: matriz aumentada
+Partimos de
+$$\left(\begin{array}{cccc|c}
+1&2&-1&1&2\\
+2&1&1&-1&1\\
+1&-1&2&1&8\\
+3&1&1&-2&0
+\end{array}\right)$$
+
+## Ejercicio 1: eliminación de la primera columna
+Eliminamos la primera columna:
+$$F_2\leftarrow F_2-2F_1, \qquad F_3\leftarrow F_3-F_1, \qquad F_4\leftarrow F_4-3F_1$$
+$$\left(\begin{array}{cccc|c}
+1&2&-1&1&2\\
+0&-3&3&-3&-3\\
+0&-3&3&0&6\\
+0&-5&4&-5&-6
+\end{array}\right)$$
+
+## Ejercicio 1: normalización del segundo pivote
+Normalizamos el segundo pivote:
+$$F_2\leftarrow -\dfrac{1}{3}F_2$$
+$$\left(\begin{array}{cccc|c}
+1&2&-1&1&2\\
+0&1&-1&1&1\\
+0&-3&3&0&6\\
+0&-5&4&-5&-6
+\end{array}\right)$$
+
+## Ejercicio 1: eliminación de la segunda columna
+Eliminamos la segunda columna en las filas 3 y 4:
+$$F_3\leftarrow F_3+3F_2, \qquad F_4\leftarrow F_4+5F_2$$
+$$\left(\begin{array}{cccc|c}
+1&2&-1&1&2\\
+0&1&-1&1&1\\
+0&0&0&3&9\\
+0&0&-1&0&-1
+\end{array}\right)$$
+
+## Ejercicio 1: normalización de pivotes
+Normalizamos los pivotes de las filas 3 y 4:
+$$F_4\leftarrow -F_4, \qquad F_3\leftarrow \dfrac{1}{3}F_3$$
+$$\left(\begin{array}{cccc|c}
+1&2&-1&1&2\\
+0&1&-1&1&1\\
+0&0&0&1&3\\
+0&0&1&0&1
+\end{array}\right)$$
+
+## Ejercicio 1: orden de los pivotes
+Intercambiamos las filas 3 y 4:
+$$F_3\leftrightarrow F_4$$
+$$\left(\begin{array}{cccc|c}
+1&2&-1&1&2\\
+0&1&-1&1&1\\
+0&0&1&0&1\\
+0&0&0&1&3
+\end{array}\right)$$
+
+## Ejercicio 1: eliminación hacia arriba (columna 2)
+Eliminamos la columna 2 por encima del pivote:
+$$F_1\leftarrow F_1-2F_2$$
+$$\left(\begin{array}{cccc|c}
+1&0&1&-1&0\\
+0&1&-1&1&1\\
+0&0&1&0&1\\
+0&0&0&1&3
+\end{array}\right)$$
+
+## Ejercicio 1: eliminación hacia arriba (columna 3)
+Eliminamos la columna 3 por encima del pivote:
+$$F_2\leftarrow F_2+F_3$$
+$$\left(\begin{array}{cccc|c}
+1&0&1&-1&0\\
+0&1&0&1&2\\
+0&0&1&0&1\\
+0&0&0&1&3
+\end{array}\right)$$
+
+## Ejercicio 1: eliminación hacia arriba (columna 4)
+Eliminamos la columna 4 en la fila 1:
+$$F_1\leftarrow F_1-F_3$$
+$$\left(\begin{array}{cccc|c}
+1&0&0&-1&-1\\
+0&1&0&1&2\\
+0&0&1&0&1\\
+0&0&0&1&3
+\end{array}\right)$$
+
+## Ejercicio 1: forma escalonada reducida
+Completamos la eliminación de la columna 4:
+$$F_1\leftarrow F_1+F_4, \qquad F_2\leftarrow F_2-F_4$$
+$$\left(\begin{array}{cccc|c}
+1&0&0&0&2\\
+0&1&0&0&-1\\
+0&0&1&0&1\\
+0&0&0&1&3
+\end{array}\right)$$
+
+## Ejercicio 1: solución
+De la forma escalonada reducida:
+$$x_1=2, \qquad x_2=-1, \qquad x_3=1, \qquad x_4=3.$$
+
+## Ejercicio 1: verificación
+Sustituimos en las ecuaciones originales:
+$$2+2(-1)-1+3=2,$$
+$$2(2)+(-1)+1-3=1,$$
+$$2-(-1)+2(1)+3=8,$$
+$$3(2)+(-1)+1-2(3)=0.$$
+Las cuatro ecuaciones se cumplen, por lo tanto la solución es correcta.
+
+## Recordatorio: subespacios polinomiales
+Para probar que $W\subseteq P_n(R)$ es un subespacio se verifica:
+
+- el polinomio nulo pertenece a $W$;
+- si $p,q\in W$, entonces $p+q\in W$;
+- si $p\in W$ y $\lambda\in R$, entonces $\lambda p\in W$.
+
+Para describir $W$, se escribe un polinomio general, se imponen las condiciones y se expresa en función de parámetros libres. Una base se obtiene con un polinomio por cada parámetro libre, y la dimensión es el número de parámetros.
+
+## Ejercicio 2
+Considere el conjunto
+$$W=\{p(x)\in P_3(R): p(0)=0,\; p(1)=p(-1)\}.$$
+Realice cada uno de los siguientes pasos:
+
+- Demuestre que $W$ es un subespacio vectorial de $P_3(R)$.
+- Determine la forma general de los polinomios de $W$.
+- Encuentre una base de $W$ y su dimensión.
+
+## Ejercicio 2: polinomio nulo
+El polinomio nulo $p_0(x)=0$ cumple
+$$p_0(0)=0, \qquad p_0(1)=0=p_0(-1),$$
+por lo tanto $p_0\in W$.
+
+## Ejercicio 2: cerradura bajo la suma
+Sean $p,q\in W$. Entonces
+$$(p+q)(0)=p(0)+q(0)=0,$$
+y
+$$(p+q)(1)=p(1)+q(1)=p(-1)+q(-1)=(p+q)(-1).$$
+Por lo tanto, $p+q\in W$.
+
+## Ejercicio 2: cerradura bajo el producto por escalar
+Sea $p\in W$ y $\lambda\in R$. Entonces
+$$(\lambda p)(0)=\lambda p(0)=0,$$
+y
+$$(\lambda p)(1)=\lambda p(1)=\lambda p(-1)=(\lambda p)(-1).$$
+Por lo tanto, $\lambda p\in W$. Así, $W$ es un subespacio de $P_3(R)$.
+
+## Ejercicio 2: forma general
+Sea $p(x)=a+bx+cx^2+dx^3$. La condición $p(0)=0$ da
+$$a=0.$$
+La condición $p(1)=p(-1)$ da
+$$b+c+d=-b+c-d \implies 2b+2d=0 \implies d=-b.$$
+Por lo tanto,
+$$p(x)=b(x-x^3)+c x^2.$$
+
+## Ejercicio 2: base y dimensión
+Una base de $W$ es
+$$B=\{x^2,\;x-x^3\}.$$
+Son linealmente independientes: si $\alpha x^2+\beta(x-x^3)=0$, comparando coeficientes se obtiene $\alpha=0$ y $\beta=0$. Por lo tanto,
+$$\dim W=2.$$
+
+## Recordatorio: diagonalización
+Para diagonalizar $A\in M_n(R)$:
+
+- Calcular $p_A(\lambda)=\det(\lambda I-A)$ y sus raíces.
+- Para cada autovalor $\lambda$, resolver $(A-\lambda I)v=0$.
+- Si se obtienen $n$ autovectores linealmente independientes, formar $P$ con esos autovectores como columnas y $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$.
+- Verificar $AP=PD$, que equivale a $A=PDP^{-1}$.
+
+## Ejercicio 3
+Considere
+$$A=\begin{pmatrix}2&-1&0\\0&1&0\\-1&1&3\end{pmatrix}.$$
+Realice cada uno de los siguientes pasos:
+
+- Calcule $p_A(\lambda)$ y los autovalores.
+- Encuentre un autovector para cada autovalor.
+- Construya $P$ y $D$ tales que $A=PDP^{-1}$.
+- Verifique la igualdad mediante $AP=PD$.
+
+## Ejercicio 3: polinomio característico
+$$p_A(\lambda)=\det(\lambda I-A)=\begin{vmatrix}\lambda-2&1&0\\0&\lambda-1&0\\1&-1&\lambda-3\end{vmatrix}.$$
+Como la matriz es triangular por bloques,
+$$p_A(\lambda)=(\lambda-2)(\lambda-1)(\lambda-3).$$
+Por lo tanto, los autovalores son
+$$\lambda_1=1, \qquad \lambda_2=2, \qquad \lambda_3=3,$$
+todos con multiplicidad algebraica $1$.
+
+## Ejercicio 3: autovector para $\lambda=1$
+$$A-I=\begin{pmatrix}1&-1&0\\0&0&0\\-1&1&2\end{pmatrix} \implies x=y,\; z=0,$$
+un autovector es $v_1=(1,1,0)$.
+
+## Ejercicio 3: autovector para $\lambda=2$
+$$A-2I=\begin{pmatrix}0&-1&0\\0&-1&0\\-1&1&1\end{pmatrix} \implies y=0,\; z=x,$$
+un autovector es $v_2=(1,0,1)$.
+
+## Ejercicio 3: autovector para $\lambda=3$
+$$A-3I=\begin{pmatrix}-1&-1&0\\0&-2&0\\-1&1&0\end{pmatrix} \implies x=0,\; y=0,$$
+un autovector es $v_3=(0,0,1)$.
+
+## Ejercicio 3: matrices P y D
+Colocamos los autovectores como columnas de $P$ y los autovalores en el mismo orden en $D$:
+$$P=\begin{pmatrix}1&1&0\\1&0&0\\0&1&1\end{pmatrix}, \qquad D=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix}.$$
+Como $\det(P)=-1\neq0$, $P$ es invertible.
+
+## Ejercicio 3: verificación $AP=PD$
+$$AP=\begin{pmatrix}2&-1&0\\0&1&0\\-1&1&3\end{pmatrix}\begin{pmatrix}1&1&0\\1&0&0\\0&1&1\end{pmatrix}=\begin{pmatrix}1&2&0\\1&0&0\\0&2&3\end{pmatrix}=PD.$$
+Por lo tanto, $A=PDP^{-1}$.
+
+# Gracias por su atención
